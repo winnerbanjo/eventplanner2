@@ -2,6 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { getContactInfo } from '../db';
 import { Target, Eye, ShieldCheck, HeartHandshake, Sparkles } from 'lucide-react';
 
+// Sparkle SVG Component for animations
+const SparkleSVG = ({ className }) => (
+  <svg className={`sparkle-particle ${className}`} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z" />
+  </svg>
+);
+
 export default function About() {
   const [contactInfo, setContactInfo] = useState({});
 
@@ -75,12 +82,25 @@ export default function About() {
           </div>
 
           <div className="founder-grid">
-            <div className="founder-image-wrapper">
-              <img 
-                src={founder.photo || "/images/founder_mariam.png"} 
-                alt={founder.name || "Mariam - Founder"} 
-                className="founder-img" 
-              />
+            <div className="premium-video-wrapper">
+              <div className="video-decorator video-decorator-gold" />
+              <div className="video-decorator video-decorator-purple" />
+              
+              <div className="sparkles-container">
+                <SparkleSVG className="sparkle-1" />
+                <SparkleSVG className="sparkle-2" />
+                <SparkleSVG className="sparkle-3" />
+              </div>
+              
+              <div className="premium-video-card">
+                <iframe 
+                  src="https://www.instagram.com/p/DYeUQmcNZ12/embed" 
+                  title="Mariam - Founder of Riam Events Video"
+                  scrolling="no"
+                  allowtransparency="true"
+                  allow="encrypted-media"
+                />
+              </div>
             </div>
             <div>
               <h3 className="founder-name">{founder.name}</h3>

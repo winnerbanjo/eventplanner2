@@ -4,6 +4,13 @@ import { Calendar, Clock, HelpCircle, Users, Shield, Heart, ArrowRight, CheckCir
 import { getPortfolio, getTestimonials, getContactInfo } from '../db';
 import { services, processSteps, brandInfo } from '../data';
 
+// Sparkle SVG Component for animations
+const SparkleSVG = ({ className }) => (
+  <svg className={`sparkle-particle ${className}`} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z" />
+  </svg>
+);
+
 // Helper to map icon names to Lucide icons
 const getServiceIcon = (name) => {
   switch (name) {
@@ -104,16 +111,32 @@ export default function Home() {
       {/* 3. ABOUT RIAM EVENTS SECTION */}
       <section className="section-padding">
         <div className="container about-intro-grid">
-          <div className="about-intro-image reveal reveal-left">
-            <img 
-              src="/images/founder_mariam.png" 
-              alt="Mariam - Founder of Riam Events" 
-              className="about-img-main" 
-            />
+          <div className="about-intro-image reveal reveal-left" style={{ position: 'relative' }}>
+            <div className="premium-video-wrapper">
+              <div className="video-decorator video-decorator-gold" />
+              <div className="video-decorator video-decorator-purple" />
+              
+              <div className="sparkles-container">
+                <SparkleSVG className="sparkle-1" />
+                <SparkleSVG className="sparkle-2" />
+                <SparkleSVG className="sparkle-3" />
+              </div>
+              
+              <div className="premium-video-card">
+                <iframe 
+                  src="https://www.instagram.com/p/DYeUQmcNZ12/embed" 
+                  title="Mariam - Founder of Riam Events Video"
+                  scrolling="no"
+                  allowtransparency="true"
+                  allow="encrypted-media"
+                />
+              </div>
+            </div>
             <img 
               src="/images/wedding_traditional_wine.jpg" 
               alt="Traditional Yoruba Couple" 
               className="about-img-overlay" 
+              style={{ zIndex: 3, border: '6px solid var(--white)' }}
             />
           </div>
           <div className="about-intro-text reveal reveal-right">
@@ -200,6 +223,50 @@ export default function Home() {
               Browse Full Portfolio
               <ArrowRight size={16} />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 5.5 WEDDING VIDEO HIGHLIGHTS */}
+      <section className="section-padding" style={{ backgroundColor: '#FFFFFF', borderTop: '1px solid rgba(124, 16, 100, 0.05)' }}>
+        <div className="container" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '60px', alignItems: 'center' }}>
+          <div className="reveal reveal-left">
+            <span className="subtitle">Live From the Celebration</span>
+            <h2 className="section-title" style={{ textAlign: 'left', margin: '0 0 20px 0' }}>Moments in Motion</h2>
+            <p className="lead-text" style={{ marginBottom: '24px', fontSize: '16px', lineHeight: '1.7' }}>
+              Experience the energy, the rich colors, and the flawless styling of a Riam Events wedding. We manage the details and choreograph the day so you can immerse yourself fully in the joy of your celebration.
+            </p>
+            <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', marginTop: '30px' }}>
+              <Link to="/portfolio" className="btn btn-primary">
+                View Full Gallery
+              </Link>
+              <Link to="/request-quote" className="btn btn-secondary">
+                Book Your Big Day
+              </Link>
+            </div>
+          </div>
+          
+          <div className="reveal reveal-right" style={{ display: 'flex', justifyContent: 'center' }}>
+            <div className="premium-video-wrapper">
+              <div className="video-decorator video-decorator-gold" />
+              <div className="video-decorator video-decorator-purple" />
+              
+              <div className="sparkles-container">
+                <SparkleSVG className="sparkle-1" />
+                <SparkleSVG className="sparkle-2" />
+                <SparkleSVG className="sparkle-3" />
+              </div>
+              
+              <div className="premium-video-card">
+                <iframe 
+                  src="https://www.instagram.com/p/DWeVDXMjLM6/embed" 
+                  title="Wedding Video Highlight"
+                  scrolling="no"
+                  allowtransparency="true"
+                  allow="encrypted-media"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
